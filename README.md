@@ -1,4 +1,4 @@
-<div align="center">
+<div align="center" markdown="1">
 
 <img src="notebooks/assets/logos/MoorGrunFE_Logo_High_Res.png" alt="MoorGrünFE" width="160"/>
 
