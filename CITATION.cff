@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "Wenn Sie diese Software verwenden, zitieren Sie sie bitte wie folgt. / If you use this software, please cite it as below."
+type: software
+title: "MoorGrünFE processors for CODE-DE-Lab"
+version: 0.1.0
+date-released: 2026-12-06
+authors:
+  - given-names: Christopher
+    family-names: Krause
+    affiliation: "Leibniz-Zentrum für Agrarlandschaftsforschung (ZALF) e. V."
+  - given-names: Lena
+    family-names: Krupp
+    affiliation: "Leibniz-Zentrum für Agrarlandschaftsforschung (ZALF) e. V."
+  - given-names: Simon
+    family-names: Seyfried
+    affiliation: "Leibniz-Zentrum für Agrarlandschaftsforschung (ZALF) e. V."
+  - given-names: Claas
+    family-names: Nendel
+    affiliation: "Leibniz-Zentrum für Agrarlandschaftsforschung (ZALF) e. V."
+  - given-names: Gohar
+    family-names: Ghazaryan
+    affiliation: "Leibniz-Zentrum für Agrarlandschaftsforschung (ZALF) e. V."
+contact:
+  - given-names: Gohar
+    family-names: Ghazaryan
+    email: gohar.ghazaryan@zalf.de
+  - given-names: Christopher
+    family-names: Krause
+    email: christopher.krause@zalf.de
+repository-code: "https://github.com/krausechristopher/moorgruenfe-code-de-lab-public"
+url: "https://krausechristopher.github.io/moorgruenfe-code-de-lab-public/"
+abstract: >-
+  Processors from the MoorGrünFE project for monitoring peatland grassland on the
+  Earth-observation platform CODE-DE-Lab. Version 0.1.0 contains two worked examples for the
+  Paulinenaue site: Sentinel-2 OPTRAM soil moisture compared with groundwater levels, and actual
+  evapotranspiration from Landsat and the Copernicus Land Monitoring Service. Sentinel-1 and
+  EnMAP processors are planned.
+keywords:
+  - peatland
+  - remote sensing
+  - Sentinel-2
+  - OPTRAM
+  - evapotranspiration
+  - groundwater
+  - CODE-DE-Lab
+  - Copernicus

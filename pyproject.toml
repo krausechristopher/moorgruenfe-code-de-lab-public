@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+ 
+[project]
+name = "moorgruenfe"
+version = "0.1.0"
+description = "MoorGrünFE peatland remote-sensing workflows (OPTRAM soil moisture / water-table validation on CODE-DE)."
+requires-python = ">=3.14"
+# NOTE: runtime dependencies are managed by pixi (see pixi.toml [dependencies]).
+# We deliberately do NOT duplicate them here — single source of truth is pixi.
+# This file exists so the package installs editable and imports as `moorgruenfe`
+# without sys.path hacks.
+dependencies = []
+ 
+[tool.hatch.build.targets.wheel]
+packages = ["src/moorgruenfe"]
