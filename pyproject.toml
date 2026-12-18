@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
  
 [project]
 name = "moorgruenfe"
-version = "0.1.0"
+version = "0.2.0"
 description = "MoorGrünFE peatland remote-sensing workflows (OPTRAM soil moisture / water-table validation on CODE-DE)."
 requires-python = ">=3.14"
 # NOTE: runtime dependencies are managed by pixi (see pixi.toml [dependencies]).

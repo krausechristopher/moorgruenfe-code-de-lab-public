@@ -93,10 +93,10 @@ def study_area_map(
     from shapely.geometry import box
  
     L = {
-        "aoi": "AOI (Paulinenäue)", "wells": "Grundwassermessstellen",
+        "aoi": "AOI (Paulinenaue)", "wells": "Grundwassermessstellen",
         "regional": "Regionales Fenster (Kantenanpassung)",
         "local": "Lokales Fenster (Extraktion)",
-        "buffer": "Well-Puffer", "inset": "Lage in Brandenburg",
+        "buffer": "Messstellen-Puffer", "inset": "Lage in Brandenburg",
     }
     if labels:
         L.update(labels)
@@ -201,6 +201,7 @@ def study_area_map_2panel(
     regional_raws=None, local_raws=None, backdrop_mask="ocm",
     work_crs: str = "EPSG:25833",
     context_gdf=None,
+    regional_box: bool = True,
     suptitle: str = "Paulinenaue - Datenauswahl & Extraktion",
     caption: Optional[str] = None,
     labels: Optional[dict] = None,
@@ -212,10 +213,13 @@ def study_area_map_2panel(
           the local extraction window;
       (b) local detail — AOI, sample points (wells) and their buffers.
     Dashed leader lines connect the box in (a) to the corners of (b), so (b)
-    reads as a magnification. A locator inset (context_gdf) sits in panel (a).
+    reads as a magnification; (b) carries its y axis on the right so the lines
+    cross no tick labels. A locator inset (context_gdf) sits in panel (a).
  
     regional_raws / local_raws : RawScene lists for the two satellite backdrops
         (gather a ~regional_km window and a ~local_km window respectively).
+    regional_box : draw the regional edge-fitting window in (a); False where the
+        notebook has no edge fitting.
  
     Adapts the ConnectionPatch zoom-indicator technique to a UTM/imshow layout.
     """
@@ -265,8 +269,9 @@ def study_area_map_2panel(
     _draw_backdrop(axA, regional_raws)
     _draw_aoi(axA, lw=1.5, fill=True)
     hr = regional_km * 1000.0
-    axA.add_patch(Rectangle((cx - hr, cy - hr), 2 * hr, 2 * hr, fill=False,
-                            edgecolor=MG_GREEN_DARK, lw=2.2, zorder=4))
+    if regional_box:
+        axA.add_patch(Rectangle((cx - hr, cy - hr), 2 * hr, 2 * hr, fill=False,
+                                edgecolor=MG_GREEN_DARK, lw=2.2, zorder=4))
     # local-window box (this is what the leader lines point from) — high-contrast
     import matplotlib.patheffects as _pe
     hl = local_km * 1000.0
@@ -285,7 +290,7 @@ def study_area_map_2panel(
     axA.set_title(L["panel_a"], fontsize=12, fontweight="bold", color=MG_GREEN_DARK,
                   loc="left")
     axA.set_xlabel("Ostwert [m]", fontsize=9); axA.set_ylabel("Nordwert [m]", fontsize=9)
-    axA.ticklabel_format(style="plain")
+    axA.ticklabel_format(style="plain", useOffset=False)
     axA.tick_params(labelsize=8)
  
     # ---- PANEL B: local detail ----
@@ -304,8 +309,10 @@ def study_area_map_2panel(
     axB.set_aspect("equal")
     axB.set_title(L["panel_b"], fontsize=12, fontweight="bold", color=MG_GREEN_DARK,
                   loc="left")
-    axB.set_xlabel("Ostwert [m]", fontsize=9)
-    axB.ticklabel_format(style="plain")
+    axB.set_xlabel("Ostwert [m]", fontsize=9); axB.set_ylabel("Nordwert [m]", fontsize=9)
+    axB.ticklabel_format(style="plain", useOffset=False)
+    # y ticks and label on the right: the leader lines enter (b) from the left
+    axB.yaxis.tick_right(); axB.yaxis.set_label_position("right")
     axB.tick_params(labelsize=8)
  
     # ---- zoom leader lines: local box (panel A) -> panel B corners ----
@@ -335,6 +342,9 @@ def study_area_map_2panel(
             s.set_edgecolor(MG_GREY); s.set_linewidth(0.8)
         # label as an x-axis caption (does not overlap the polygon)
         axins.set_xlabel(L["inset"], fontsize=7.5, color=MG_GREEN_DARK, labelpad=2)
+        # white halo: the caption sits on the satellite backdrop
+        axins.xaxis.label.set_path_effects([pe.withStroke(linewidth=2.5, foreground="white")])
+        axins.set_ylabel("")   # no automatic CRS axis label beside the locator
  
     # ---- legend (only what isn't self-evident from the panels) ----
     handles = [

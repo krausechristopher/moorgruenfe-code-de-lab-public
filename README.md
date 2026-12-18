@@ -14,7 +14,8 @@ Landsat-Daten, direkt in der Cloud verarbeitet.*
 > monitoring peatland grassland on the German Earth-observation platform CODE-DE-Lab. Two worked
 > examples for the Paulinenaue site: Sentinel-2 OPTRAM soil moisture compared with groundwater
 > levels, and actual evapotranspiration (Landsat, CLMS) alongside groundwater levels. The
-> notebooks are in German. Groundwater data are not included.
+> notebooks are in German. Groundwater data are not included. Code: MIT licence; notebooks,
+> figures and text: CC BY 4.0 (third-party material excluded, see `LICENSE`).
 
 ## Ziel
 
@@ -29,8 +30,8 @@ Ausgangspunkt für eigene Untersuchungsgebiete gedacht.
 | Beispiel | Status | Ansehen | Notebook |
 |---|---|---|---|
 | Sentinel-2 OPTRAM: oberflächennahe Bodenfeuchte vs. Grundwasserflurabstand, Paulinenaue (2015–2026) | ✅ geprüft | [HTML](https://krausechristopher.github.io/moorgruenfe-code-de-lab-public/notebooks/Sentinel-2_OPTRAM_Paulinenaue_Beispiel.html) | [.ipynb](notebooks/Sentinel-2_OPTRAM_Paulinenaue_Beispiel.ipynb) |
-| Evapotranspiration (Landsat, CLMS) und Grundwasserflurabstand, Paulinenaue | 🚧 vorläufig | [HTML](https://krausechristopher.github.io/moorgruenfe-code-de-lab-public/notebooks/ETa_vs_WTD_Paulinenaue_Beispiel.html) | [.ipynb](notebooks/ETa_vs_WTD_Paulinenaue_Beispiel.ipynb) |
-| Sentinel-1 | 📅 geplant | – | – |
+| Evapotranspiration (Landsat, CLMS) und Grundwasserflurabstand, Paulinenaue | ✅ geprüft | [HTML](https://krausechristopher.github.io/moorgruenfe-code-de-lab-public/notebooks/ETa_vs_WTD_Paulinenaue_Beispiel.html) | [.ipynb](notebooks/ETa_vs_WTD_Paulinenaue_Beispiel.ipynb) |
+| Sentinel-1 | 🛠️ Notebook in Vorbereitung | – | – |
 
 ## Inhalt
 
@@ -41,6 +42,7 @@ notebooks/            Anwendungsbeispiele (.ipynb) und ihre HTML-Exporte
 notebooks/assets/     Logo und Schemata
 pixi.toml, pixi.lock  Umgebung (linux-64, Python 3.14)
 pyproject.toml        Paketdefinition
+LICENSE               Lizenzen (MIT, CC BY 4.0) und Drittinhalte
 ```
 
 ## Installation
@@ -80,9 +82,20 @@ Die Notebooks erwarten eigene Daten unter `/data/work/moorgruenfe/data`, Caches 
 
 Bitte über [`CITATION.cff`](CITATION.cff) zitieren (auf GitHub: „Cite this repository“).
 
+Autorinnen und Autoren: Christopher Krause, Lena Krupp, Simon Seyfried, Claas Nendel,
+Gohar Ghazaryan (Leibniz-Zentrum für Agrarlandschaftsforschung (ZALF) e. V.).
+
 ## Lizenz
 
-Noch festzulegen. / License: to be determined.
+Rechteinhaber: Leibniz-Zentrum für Agrarlandschaftsforschung (ZALF) e. V. Details in [`LICENSE`](LICENSE).
+
+- Code (`src/`, `scripts/`): [MIT-Lizenz](https://opensource.org/license/mit)
+- Notebooks, HTML-Exporte, Abbildungen und Texte: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de)
+- Ausgenommen, mit eigenen Bedingungen: Copernicus-Daten, GADM-Grenzen (nur nicht-kommerzielle
+  Nutzung), die Schemata nach Ghazaryan et al. (2024) und das MoorGrünFE-Logo.
+
+*License: code under MIT; notebooks, HTML exports, figures and text under CC BY 4.0; third-party
+material excluded (see `LICENSE`).*
 
 ## Förderung
 
